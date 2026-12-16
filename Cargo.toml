@@ -25,7 +25,7 @@ path = "src/main.rs"
 # no tool surface; this plugin carries only the `ServiceBackend` for deploy/
 # backup/restore of the instance itself.
 [dependencies]
-plugin-toolkit = { version = ">=0.2.1-rc.47", registry = "gitea", package = "orca-plugin-toolkit", default-features = false, features = ["tools", "db"] }
+plugin-toolkit = { version = ">=0.2.8", registry = "gitea", package = "orca-plugin-toolkit", default-features = false, features = ["tools", "db"] }
 
 [lints.clippy]
 let_underscore_must_use = "deny"
