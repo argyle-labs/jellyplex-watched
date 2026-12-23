@@ -10,5 +10,5 @@ fn main() -> plugin_toolkit::anyhow::Result<()> {
         .service(jellyplex_watched::JellyplexWatchedServiceBackend::new(
             "jellyplex-watched",
         ))
-        .serve(&plugin_toolkit::tool_registry::INVENTORY_DISPATCHER)
+        .serve()
 }
