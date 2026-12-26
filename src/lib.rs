@@ -1,5 +1,5 @@
-//! JellyPlex-Watched's `ServiceBackend` — deploy/backup/restore of the
-//! JellyPlex-Watched instance itself. JellyPlex-Watched has no REST API and
+//! JellyPlex-Watched's `ServiceBackend`: a descriptor of the instance that
+//! declares no lifecycle capabilities. JellyPlex-Watched has no REST API and
 //! no web UI (a scheduled sync daemon run with `network_mode: host`,
 //! configured via a host-side `.env` file), so this plugin carries no typed
 //! API client and no `#[orca_tool]` surface — service-backend only.
@@ -27,13 +27,7 @@ impl ServiceBackend for JellyplexWatchedServiceBackend {
     }
 
     fn capabilities(&self) -> Vec<ServiceCapability> {
-        vec![
-            ServiceCapability::Deploy,
-            ServiceCapability::Backup,
-            ServiceCapability::Restore,
-            ServiceCapability::Configure,
-            ServiceCapability::Status,
-        ]
+        Vec::new()
     }
 
     /// No listening port: this service runs `network_mode: host` and exposes
@@ -66,5 +60,6 @@ mod tests {
         assert_eq!(b.provider(), "jellyplex-watched");
         assert_eq!(b.default_port(), 0);
         assert_eq!(b.data_paths(), Vec::<String>::new());
+        assert_eq!(b.capabilities(), Vec::<ServiceCapability>::new());
     }
 }
