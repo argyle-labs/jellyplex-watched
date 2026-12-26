@@ -1,5 +1,5 @@
-//! JellyPlex-Watched's `ServiceBackend` — declarative descriptor of the
-//! JellyPlex-Watched instance; it declares no lifecycle capabilities yet. JellyPlex-Watched has no REST API and
+//! JellyPlex-Watched's `ServiceBackend`: a descriptor of the instance that
+//! declares no lifecycle capabilities. JellyPlex-Watched has no REST API and
 //! no web UI (a scheduled sync daemon run with `network_mode: host`,
 //! configured via a host-side `.env` file), so this plugin carries no typed
 //! API client and no `#[orca_tool]` surface — service-backend only.
