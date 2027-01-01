@@ -1,9 +1,3 @@
-//! JellyPlex-Watched's `ServiceBackend`: a descriptor of the instance that
-//! declares no lifecycle capabilities. JellyPlex-Watched has no REST API and
-//! no web UI (a scheduled sync daemon run with `network_mode: host`,
-//! configured via a host-side `.env` file), so this plugin carries no typed
-//! API client and no `#[orca_tool]` surface — service-backend only.
-
 use plugin_toolkit::service::{Runtime, ServiceBackend, ServiceCapability};
 
 #[derive(Debug, Clone)]
@@ -29,22 +23,9 @@ impl ServiceBackend for JellyplexWatchedServiceBackend {
     fn capabilities(&self) -> Vec<ServiceCapability> {
         Vec::new()
     }
-
-    /// No listening port: this service runs `network_mode: host` and exposes
-    /// no web UI or API to reach. `0` signals "no port" — nothing in the
-    /// `ServiceBackend` contract reads `default_port` outside its own
-    /// `endpoint()`, which this backend leaves at its empty default.
     fn default_port(&self) -> u16 {
         0
     }
-
-    /// No in-container config state to tar: the compose mount is
-    /// `./logs:/app/logs` (transient operational output, not restore-
-    /// sufficient), and the actual config — Jellyfin/Plex URLs and tokens —
-    /// lives in a host-side `.env` file injected via `env_file` at container
-    /// creation, never written into the container filesystem. Empty means
-    /// the generic tar-based backup is unavailable; `backup`/`restore`
-    /// would need overriding to capture the `.env` file if that's wanted.
     fn data_paths(&self) -> Vec<String> {
         Vec::new()
     }
