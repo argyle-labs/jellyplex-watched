@@ -1,11 +1,8 @@
-//! Dynamic (subprocess) entrypoint for the jellyplex-watched plugin.
-//!
-//! Service-backend only — deploy/backup/restore of the JellyPlex-Watched
-//! instance itself. No `#[orca_tool]` surface to force-link.
 plugin_toolkit::instrument::bootstrap!();
-use plugin_toolkit::plugin::Plugin;
+use plugin_toolkit::plugin::PluginServer;
+
 fn main() -> plugin_toolkit::anyhow::Result<()> {
-    Plugin::named("jellyplex-watched")
+    PluginServer::named("jellyplex-watched", plugin_toolkit::plugin_version!())
         .service(jellyplex_watched::JellyplexWatchedServiceBackend::new(
             "jellyplex-watched",
         ))
